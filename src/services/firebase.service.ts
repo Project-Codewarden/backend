@@ -52,8 +52,11 @@ async function readServiceAccount(): Promise<Record<string, unknown>> {
     }
   }
 
-  // return JSON.parse(raw) as Record<string, unknown>;
-  return raw as unknown as Record<string, unknown>; // Return raw string as unknown to avoid JSON parsing
+  try {
+    return JSON.parse(raw) as Record<string, unknown>;
+  } catch {
+    throw new Error("Firebase service account JSON is invalid");
+  }
 }
 
 export async function getAdminDatabase(): Promise<AdminDb> {
